@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eski Kibrit - Sözler ve Akorlar</title>
+    <style>
+        :root {
+            --bg: #09090b;
+            --card: #121216;
+            --control-bg: #18181f;
+            --border: #27272a;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --accent: #e11d48;
+            --chord: #fbbf24;
+            --badge-bg: rgba(225, 29, 72, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 24px 14px 48px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--text);
+        }
+
+        .song-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .subtitle span {
+            color: var(--chord);
+            font-weight: 700;
+        }
+
+        /* Kapo ve Transpoze Kontrol Paneli */
+        .capo-panel {
+            background: var(--control-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .capo-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .capo-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button.ctrl-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        button.ctrl-btn:hover {
+            border-color: var(--accent);
+        }
+
+        button.easy-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button.easy-btn:hover {
+            opacity: 0.9;
+        }
+
+        .capo-value {
+            min-width: 72px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--chord);
+        }
+
+        .capo-advice {
+            font-size: 0.84rem;
+            color: #e4e4e7;
+            background: var(--badge-bg);
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            padding: 9px 12px;
+            border-radius: 8px;
+            line-height: 1.45;
+        }
+
+        .capo-advice strong {
+            color: var(--chord);
+        }
+
+        /* Söz ve Akor Alanı */
+        .sheet-wrapper {
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .song-sheet {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 0.88rem;
+            white-space: pre;
+        }
+
+        .section-block {
+            margin-bottom: 26px;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .chord-line {
+            color: var(--chord);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-top: 6px;
+        }
+
+        .lyric-line {
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .song-card {
+                padding: 18px 14px;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+            }
+
+            .song-sheet {
+                font-size: 0.78rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">← Şarkı Listesine Dön</a>
+        </div>
+
+        <div class="song-card">
+            <h1>Eski Kibrit</h1>
+            <div class="subtitle">Ton: <span>A D Tonu</span></div>
+
+            <div class="capo-panel">
+                <div class="capo-controls">
+                    <span class="capo-label">Kapo Seçimi:</span>
+                    <div class="btn-group">
+                        <button class="ctrl-btn" onclick="changeCapo(-1)">−</button>
+                        <span class="capo-value" id="capoDisplay">Kaposuz (0)</span>
+                        <button class="ctrl-btn" onclick="changeCapo(1)">+</button>
+                        <button class="easy-btn" onclick="setEasyCapo()">Kolay Akor (Kapo 3)</button>
+                    </div>
+                </div>
+                <div class="capo-advice" id="capoAdvice">
+                    <strong>Kapo Tavsiyesi:</strong> Bare basmadan en rahat çalım için <strong>Kapoyu 3.
+                        perdeye</strong> takıp <strong>Am</strong> şekilleriyle çalabilirsin.
+                </div>
+            </div>
+
+            <div class="sheet-wrapper">
+                <div class="song-sheet" id="songSheet"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const songSections = [
+            {
+                title: "[Verse 1]",
+                lines: [
+                    { type: "chord", text: "         Cm              Fm       Bb      Eb" },
+                    { type: "lyric", text: "Cebimde eski bir kibrit, kalbimde yeni sızı" },
+                    { type: "chord", text: "Ab              Fm         G           Cm" },
+                    { type: "lyric", text: "Yol bitse bile anılar, hiç eskitmiyor seni" },
+                    { type: "chord", text: "Fm          Bb/F  Bb               Eb" },
+                    { type: "lyric", text: "Bir gece yarısı garı, ya da o yaz akşamları" },
+                    { type: "chord", text: "Cm      F                G" },
+                    { type: "lyric", text: "Gülerek hatırlıyoruz şimdi, o deli saçlarını" }
+                ]
+            },
+            {
+                title: "[Pre-Chorus]",
+                lines: [
+                    { type: "chord", text: "Cm        Fm          Bb          Eb" },
+                    { type: "lyric", text: "Geçmişten geçmişe bir rüzgar esiyor" },
+                    { type: "chord", text: "Eb         Ab         Fm        G" },
+                    { type: "lyric", text: "Ama bu kez yelkenlerimi sadece sana itiyor" },
+                    { type: "chord", text: "Cm     Fm               Bb          Eb - Dm - Cm" },
+                    { type: "lyric", text: "Yansın gitsin köprüler, ışığınla aydınlansın" },
+                    { type: "chord", text: "Fm               G     |" },
+                    { type: "lyric", text: "Bu şarkı bizden geriye kalanı anlatsın" }
+                ]
+            },
+            {
+                title: "[Nakarat]",
+                lines: [
+                    { type: "chord", text: "Cm                       Fm" },
+                    { type: "lyric", text: "Cebimde eski bir kibrit, kalbimde yeni sızı" },
+                    { type: "chord", text: "G                    |" },
+                    { type: "lyric", text: "Yol bitse bile anılar, hiç eskitmiyor seni" },
+                    { type: "chord", text: "Fm              Bb                  Eb" },
+                    { type: "lyric", text: "Bir gece yarısı garı, ya da o yaz akşamları" },
+                    { type: "chord", text: "Cm         Fm               G             Cm" },
+                    { type: "lyric", text: "Gülerek hatırlıyoruz şimdi, o deli saçlarını" }
+                ]
+            },
+            {
+                title: "[Verse 2]",
+                lines: [
+                    { type: "chord", text: "Cm         Fm            Bb             Eb" },
+                    { type: "lyric", text: "Paslı bir bankta kaldı, yarım kalan sözlerin" },
+                    { type: "chord", text: "Cm             Fm        G  |" },
+                    { type: "lyric", text: "Ben hâlâ aynı yerdeyim, sen başka bir yerdesin" }
+                ]
+            },
+            {
+                title: "[Köprü]",
+                lines: [
+                    { type: "chord", text: "Cm/G        Fm" },
+                    { type: "lyric", text: "İçimde bir yol uzuyor" },
+                    { type: "chord", text: "Bb         Eb" },
+                    { type: "lyric", text: "Adın her köşede duruyor" },
+                    { type: "chord", text: "Cm         Fm" },
+                    { type: "lyric", text: "Ben sussam da bu kalp" },
+                    { type: "chord", text: "Fm       G" },
+                    { type: "lyric", text: "Hep seni çağırıyor" }
+                ]
+            },
+            {
+                title: "[Nakarat (Tekrar)]",
+                lines: []
+            }
+        ];
+
+        const flatScale = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+        const sharpScale = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+        const noteToIndex = {
+            "C": 0, "B#": 0,
+            "C#": 1, "Db": 1,
+            "D": 2,
+            "D#": 3, "Eb": 3,
+            "E": 4, "Fb": 4,
+            "F": 5, "E#": 5,
+            "F#": 6, "Gb": 6,
+            "G": 7,
+            "G#": 8, "Ab": 8,
+            "A": 9,
+            "A#": 10, "Bb": 10,
+            "B": 11, "Cb": 11
+        };
+
+        let currentCapo = 0;
+
+        function transposeNote(note, semitones, useFlats) {
+            const idx = noteToIndex[note];
+            if (idx === undefined) return note;
+            const newIdx = (idx + semitones + 120) % 12;
+            return useFlats ? flatScale[newIdx] : sharpScale[newIdx];
+        }
+
+        function transposeChordLine(line, capo) {
+            if (capo === 0) return line;
+            const semitones = -capo;
+            const flatCapos = [0, 2, 5, 7, 10];
+            const useFlats = flatCapos.includes(capo);
+
+            return line.replace(/\b([A-G][b#]?)(m|maj|min|dim|aug|sus\d?|\d+)?(\/([A-G][b#]?))?\b/g, (match, root, suffix, slashPart, bass) => {
+                const newRoot = transposeNote(root, semitones, useFlats);
+                const newSuffix = suffix || "";
+                const newBass = bass ? "/" + transposeNote(bass, semitones, useFlats) : "";
+                return newRoot + newSuffix + newBass;
+            });
+        }
+
+        function updateAdvice(capo) {
+            const adviceEl = document.getElementById("capoAdvice");
+            const keyName = transposeNote("C", -capo, [0, 2, 5, 7, 10].includes(capo)) + "m";
+
+            if (capo === 0) {
+                adviceEl.innerHTML = `<strong>Kapo Tavsiyesi:</strong> Şu an orijinal pozisyondasın (<strong>A D Tonu</strong>). Baresiz en kolay çalım için <strong>Kapo 3</strong> butonuna basarak <strong>Am</strong> şekilleriyle çalabilirsin.`;
+            } else if (capo === 3) {
+                adviceEl.innerHTML = `<strong>Mükemmel Seçim (Kapo 3):</strong> Kapoyu <strong>3. perdeye</strong> tak. Ekrandaki <strong>Am, Dm, G, C, F, E</strong> şekillerini basarak şarkıyı orijinal tonunda ve baresiz çalabilirsin.`;
+            } else if (capo === 8) {
+                adviceEl.innerHTML = `<strong>Alternatif Kolay Pozisyon (Kapo 8):</strong> Kapoyu <strong>8. perdeye</strong> takarak <strong>Em</strong> tonu şekilleriyle orijinal tonda çalabilirsin.`;
+            } else {
+                adviceEl.innerHTML = `<strong>Kapo ${capo}. Perdede:</strong> Kapoyu <strong>${capo}. perdeye</strong> taktığında orijinal tonda kalmak için gitarında <strong>${keyName}</strong> pozisyonundaki akorları basmalısın. (En kolayı için <strong>Kapo 3</strong> önerilir).`;
+            }
+        }
+
+        function renderSheet() {
+            const container = document.getElementById("songSheet");
+            container.innerHTML = "";
+
+            songSections.forEach(section => {
+                const block = document.createElement("div");
+                block.className = "section-block";
+
+                const tag = document.createElement("div");
+                tag.className = "section-tag";
+                tag.textContent = section.title;
+                block.appendChild(tag);
+
+                section.lines.forEach(item => {
+                    const div = document.createElement("div");
+                    if (item.type === "chord") {
+                        div.className = "chord-line";
+                        div.textContent = transposeChordLine(item.text, currentCapo);
+                    } else {
+                        div.className = "lyric-line";
+                        div.textContent = item.text;
+                    }
+                    block.appendChild(div);
+                });
+
+                container.appendChild(block);
+            });
+
+            document.getElementById("capoDisplay").textContent = currentCapo === 0 ? "Kaposuz (0)" : `Kapo ${currentCapo}`;
+            updateAdvice(currentCapo);
+        }
+
+        function changeCapo(delta) {
+            currentCapo = Math.max(0, Math.min(11, currentCapo + delta));
+            renderSheet();
+        }
+
+        function setEasyCapo() {
+            currentCapo = 3;
+            renderSheet();
+        }
+
+        renderSheet();
+    </script>
+</body>
+
+</html>
